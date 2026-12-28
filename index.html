@@ -22,7 +22,7 @@ canvas{display:block;position:fixed;inset:0}
 #acts{right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);display:grid;grid-template-columns:repeat(2,64px);gap:8px}
 #acts .btn{height:56px;padding:0;border-radius:50%;width:64px}
 #chat{left:50%;transform:translateX(-50%);bottom:0;width:min(520px,100%);height:52%;background:rgba(59,42,30,.96);border:2px solid var(--gold);border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:10px;box-sizing:border-box;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:9;user-select:text}
-#chat h3{margin:0 0 6px;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+#chat h3{margin:0 0 6px;color:var(--gold);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:20;flex-shrink:0}#cx{position:relative;z-index:30;min-width:44px;min-height:44px;padding:4px 14px;touch-action:manipulation;pointer-events:auto;-webkit-tap-highlight-color:transparent}
 #log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
 #log p{margin:0;padding:7px 11px;border-radius:12px;max-width:86%;font-size:15px;line-height:1.35}
 #log .n{background:var(--teal);align-self:flex-start}#log .m{background:var(--rose);color:var(--ink);align-self:flex-end}
@@ -1217,11 +1217,11 @@ function nearest(){let b=null,bd=3;for(const n of NP){if(!(n===Q?(S.follow||!S.i
  for(const d of DOORS)if(d.in===(S.inside|0)&&Math.hypot(P.x-d.x,P.z-d.z)<2.4&&(b===null||bd>1.5))b={d};{let pb=null,pd=1e9;for(const p of YAI.PROPS){if(p.in!==(S.inside|0))continue;const dd=Math.hypot(P.x-p.x,P.z-p.z);if(dd<p.r&&dd<pd){pd=dd;pb=p}}if(pb&&(b===null||!b.n||pd<bd+.4))b={d:pb}}return b}
 function use(){if(!playing||paused||chatN)return;const t=nearest();if(!t)return;if(t.n)openChat(t.n);else{if(!t.d.label)sfx('door');t.d.go()}}
 function chatBtn(){if(!playing||paused)return;if(chatN)return;const t=YAI.nearNPC();if(t)return openChat(t);if(S.follow||!S.inside&&Math.hypot(P.x-Q.g.position.x,P.z-Q.g.position.z)<12)openChat(Q);else toast('ما كاين حتى واحد قريب باش تهضر معاه')}
-function closeChat(){if(window.speechSynthesis)speechSynthesis.cancel();chatN=null;show('chat',false);$('ci').blur()}
+function closeChat(){if(window.speechSynthesis)speechSynthesis.cancel();chatN=null;const panel=$('chat');if(panel){panel.classList.add('hide');panel.style.display='none'}const input=$('ci');if(input)input.blur();busy=0}
 function bag(){const v=$('inv').classList.contains('hide');if(v){$('inv').innerHTML=`<button class="btn" id="invx" style="float:right">X</button><b>الشنطة</b><div>الفلوس: ${S.money} درهم</div><div>الخبز: ${S.inv.bread}</div><div>الأهداف: ${S.goals}</div><h4>اللبسات</h4><div id="outs"></div><h4>الصداقات</h4>`+NP.map(n=>`<div>${n.name}: ${'♥'.repeat(n.rel)||'—'}</div>`).join('')+'<h4>المهمات</h4>'+TT.map((t,i)=>`<div>${S.done[i]?'✔':'○'} ${t}</div>`).join('')+xmBag();
  for(const id of S.own){const b=document.createElement('button');b.className='btn'+(S.outfit===id?' on':'');b.style.margin='2px';b.textContent=OUT[id];b.onclick=()=>{S.outfit=id;applyOutfit();save();bag();bag()};$('outs').append(b)}accBtns();$('invx').onclick=bag}show('inv',v)}
 function pauseT(){if(!playing)return;paused=!paused;show('pause',paused);if(paused)save()}
-$('bUse').onclick=use;$('bChat').onclick=chatBtn;$('bBag').onclick=bag;$('bPause').onclick=pauseT;$('cx').onclick=closeChat;$('cs').onclick=send;
+$('bUse').onclick=use;$('bChat').onclick=chatBtn;$('bBag').onclick=bag;$('bPause').onclick=pauseT;const chatCloseBtn=$('cx');chatCloseBtn.textContent='✕';chatCloseBtn.setAttribute('aria-label','إغلاق الشات');chatCloseBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();closeChat()},{capture:true});chatCloseBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeChat()},{capture:true});$('cs').onclick=send;
 $('bRes').onclick=pauseT;$('bSave').onclick=()=>{save();toast('تسجلات اللعبة')};
 $('bMenu').onclick=()=>{save();paused=false;playing=false;['pause','stat','mis','side','joy','acts','hint','inv','sb','fmap','misb','oc'].forEach(i=>show(i,false));closeChat();netStop();show('title');$('bCont').style.display=load()?'':'none'};
 for(const b of document.querySelectorAll('[data-back]'))b.onclick=()=>{show('gal',false);show('about',false);show('set',false);show(playing?'pause':'title')};
@@ -2828,7 +2828,7 @@ function award(i){if(data.claimed[i]||typeof S==='undefined')return;try{
  data.claimed[i]=true;persist();if(typeof save==='function')save();if(typeof toast==='function')toast(i===0?'🎁 ربحتي 500 درهم!':i===1?'🎄 ربحتي كسوة Christmas Assoul!':'🎁 ربحتي 1000 درهم وكسوة الثلج!');
  }catch(e){console.error('New Year reward error',e)}}
 let last=Date.now();setInterval(()=>{const now=Date.now(),dt=Math.min(2,Math.max(0,(now-last)/1000));last=now;const i=dayIndex();let active=false;try{active=typeof playing!=='undefined'&&playing===true&&document.visibilityState==='visible'&&typeof S!=='undefined'&&typeof UK!=='undefined'&&!!UK}catch(e){}
- if(active&&i>=0&&!data.claimed[i]){data.days[i]=Math.min(GOAL,(data.days[i]||0)+dt);if(data.days[i]>=GOAL)award(i);persist()}update();},1000);
+ if(active){let privileged=false;try{privileged=typeof isAdm==='function'&&isAdm(UK)}catch(e){}if(privileged){for(let gift=0;gift<3;gift++)if(!data.claimed[gift])award(gift)}else if(i>=0&&!data.claimed[i]){data.days[i]=Math.min(GOAL,(data.days[i]||0)+dt);if(data.days[i]>=GOAL)award(i);persist()}}update();},1000);
 btn.addEventListener('click',()=>{panel.style.display='flex';update()});$('yaNYClose').addEventListener('click',()=>panel.style.display='none');panel.addEventListener('click',e=>{if(e.target===panel)panel.style.display='none'});update();
 })();
 </script>
