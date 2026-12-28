@@ -1,5 +1,11 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Yawmiyat Assoul</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1d1510">
+<meta name="apple-mobile-web-app-title" content="يوميات أعسول">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA%20%D8%A3%D8%B9%D8%B3%D9%88%D9%84%22%2C%22short_name%22%3A%22%D8%A3%D8%B9%D8%B3%D9%88%D9%84%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22fullscreen%22%2C%22display_override%22%3A%5B%22fullscreen%22%2C%22standalone%22%5D%2C%22orientation%22%3A%22landscape%22%2C%22background_color%22%3A%22%231d1510%22%2C%22theme_color%22%3A%22%231d1510%22%7D">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#E0B04F;--ink:#3B2A1E;--teal:#2F8F8B;--cream:#FFF4DC;--rose:#D98B6B;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -54,6 +60,11 @@ canvas{display:block;position:fixed;inset:0}
 #ann{z-index:29;background:rgba(20,14,10,.88)}
 #ann .card{width:min(420px,92vw);background:rgba(59,42,30,.95);border:2px solid var(--gold);border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.6;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){#splash img{animation:none}}
+
+#yaFullscreenBtn{position:fixed;z-index:38;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);border:1px solid #f2c45c;border-radius:999px;background:#24180fe8;color:#fff4dc;padding:7px 13px;font:900 12px Cairo,system-ui,sans-serif;box-shadow:0 3px 14px #0008;touch-action:manipulation}
+html,body{min-height:100%;height:100%;height:100dvh;width:100%;overscroll-behavior:none}
+body{padding:0;margin:0}
+@media (display-mode:fullscreen),(display-mode:standalone){#yaFullscreenBtn{display:none!important}}
 </style><style id="ya-xmas-style">
 #yaXmasBtn{font:900 13px Cairo,sans-serif;border:2px solid #facc15;border-radius:12px;padding:6px 10px;color:#fff;background:linear-gradient(135deg,#b91c1c,#166534);cursor:pointer;box-shadow:0 4px 14px #0007}
 #yaXmasPanel{position:fixed;inset:0;z-index:40;background:#071b20dd;display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
@@ -1123,7 +1134,7 @@ const TT=['هضر مع أعسولة فالدار','شري الخبز من عند
 const HT=['دخل عند ماما فالدار وهضر معاها.','مشي عند عمي مبارك وشري الخبز.','جيب الخبز لماما.','قول لقريدين «يلا» باش يتبعك.','سجل 3 أهداف فملعب الحي.','شرب أتاي عند نوال.','انضم للبطولة وربح ماتش فملعب الحي.'],RW=[10,5,25,10,30,15,40];
 const CND=[s=>s.f.talkedA,s=>s.f.bread,s=>s.f.delivered,s=>s.f.invited,s=>s.goals>=3,s=>s.f.tea,s=>(s.wins||0)>=1];
 const ADMINS=['younes2013','mhmdaitkhot','achrefrgu','ridakh29'],isOwner=u=>isAdm(u)&&String(u||'').replace(/^:/,'')==='younes2013',outSafe=o=>['hw','admin','sn','xm','owner','santa'].includes(o)&&(!['owner','santa'].includes(o)||isOwner(UK))?o:'default',isAdm=u=>{const n=String(u||'').replace(/^:/,'');return SRV()?!!(SRVST.admin&&SRVST.user===n):ADMINS.includes(n)};
-const fresh=()=>({x:0,z:2,inside:0,money:20,inv:{bread:0},f:{},goals:0,done:[],rel:{},t:480,follow:0,...(()=>{let o={};try{o=JSON.parse(localStorage.getItem(('ya_own'+UK))||'{}')}catch(e){}const own=[...new Set(['default',...(o.own||[])])].filter(x=>x!=='admin'||isAdm(UK));return{own,outfit:own.includes(o.outfit)?o.outfit:'default'}})(),...(()=>{let o={};try{o=JSON.parse(localStorage.getItem('ya_acc2'+UK)||'{}')}catch(e){}return{hats:o.hats||[],shirts:o.shirts||[],hv:o.hv==null?-1:o.hv,sv:o.sv==null?-1:o.sv}})()});
+const fresh=()=>({x:0,z:2,inside:0,money:20,inv:{bread:0},f:{},goals:0,done:[],rel:{},t:480,follow:0,...(()=>{let o={};try{o=JSON.parse(localStorage.getItem(('ya_own'+UK))||'{}')}catch(e){}const own=[...new Set(['default',...(o.own||[]),...(isAdm(UK)?['xm','sn']:[])])].filter(x=>x!=='admin'||isAdm(UK));return{own,outfit:own.includes(o.outfit)?o.outfit:'default'}})(),...(()=>{let o={};try{o=JSON.parse(localStorage.getItem('ya_acc2'+UK)||'{}')}catch(e){}return{hats:o.hats||[],shirts:o.shirts||[],hv:o.hv==null?-1:o.hv,sv:o.sv==null?-1:o.sv}})()});
 let S=fresh(),playing=false,paused=false,chatN=null,yaw=0,pitch=.45,tt=0;
 function save(){try{localStorage.setItem(('ya_save'+UK),JSON.stringify({...S,x:P.x,z:P.z}))}catch(e){}try{let o={};try{o=JSON.parse(localStorage.getItem(('ya_own'+UK))||'{}')}catch(e){}localStorage.setItem(('ya_own'+UK),JSON.stringify({own:[...new Set([...(o.own||[]),...S.own])],outfit:S.outfit}))}catch(e){}try{localStorage.setItem('ya_acc2'+UK,JSON.stringify({hats:S.hats,shirts:S.shirts,hv:S.hv,sv:S.sv}))}catch(e){}cloudPush()}
 function load(){try{const r=localStorage.getItem(('ya_save'+UK));if(!r)return null;const d={...fresh(),...JSON.parse(r)};d.own=[...new Set([...fresh().own,...(d.own||[])])].filter(x=>x!=='admin'||isAdm(UK));d.hats=[...new Set([...fresh().hats,...(d.hats||[])])];d.shirts=[...new Set([...fresh().shirts,...(d.shirts||[])])];return d}catch(e){return null}}
@@ -1189,7 +1200,7 @@ function acts(){const n=chatN,a=[];$('ca').innerHTML='';
  if(n.id==='raad'){if(!S.f.joined)a.push(['شارك فالبطولة · 10 دراهم',()=>{if(pay(10)){S.f.joined=1;toast('تسجلتي! من بعد: بدا الماتش')}}]);else if(!MT.on)a.push(['بدا الماتش ضد حي الأسود',()=>startMatch()])}
  a.push(['سلم',()=>{n.g.userData.wv=tt+2.5;bub(n,R[n.id].greet[0].replace(/\{\w+\}/g,'').trim());if(tt>(n.ec||0)){n.ec=tt+90;n.rel=Math.min(10,n.rel+1);S.rel[n.id]=n.rel}}],['عطيه خمسة',()=>{n.g.userData.cel=tt+2;P.g.userData.cel=tt+2;bub(n,'هاها! 😄')}]);
  for(const [l,f] of a){const b=document.createElement('button');b.className='btn alt';b.textContent=l;b.onclick=()=>{f();checkM();save();acts()};$('ca').append(b)}}
-function openChat(n){chatN=n;$('cn').textContent=n.name+(SM&&navigator.onLine!==false?' · ذكاء اصطناعي':' · بلا نت');$('log').innerHTML='';show('chat');n.rel=Math.min(10,n.rel+1);S.rel[n.id]=n.rel;
+function openChat(n){const cp=$('chat');if(cp){cp.style.removeProperty('display');cp.setAttribute('aria-hidden','false')}chatN=n;$('cn').textContent=n.name+(SM&&navigator.onLine!==false?' · ذكاء اصطناعي':' · بلا نت');$('log').innerHTML='';show('chat');n.rel=Math.min(10,n.rel+1);S.rel[n.id]=n.rel;
  if(tt>(n.xc||0)){n.xc=tt+60;S.cn=(S.cn||0)+1}if(n.id==='assoula')S.f.talkedA=1;log('n',reply(n,'سلام'));acts();checkM();save()}
 async function send(){const t=$('ci').value.trim();if(!t||!chatN||busy)return;$('ci').value='';log('m',t);const n=chatN,el=document.createElement('p');el.className='n';el.textContent='\u2026';$('log').append(el);$('log').scrollTop=1e5;busy=1;
  let s=null;const rule=n.id==='qridin'&&/\u064a\u0644\u0627|nmchiw|\u0646\u0645\u0634\u064a\u0648|\u062a\u0628\u0639\u0646\u064a|yalla|viens|follow|come with|ba9a|\u0628\u0642\u0627|stay|reste|wait|\u062a\u0633\u0646\u0649/i.test(t);
@@ -1217,11 +1228,11 @@ function nearest(){let b=null,bd=3;for(const n of NP){if(!(n===Q?(S.follow||!S.i
  for(const d of DOORS)if(d.in===(S.inside|0)&&Math.hypot(P.x-d.x,P.z-d.z)<2.4&&(b===null||bd>1.5))b={d};{let pb=null,pd=1e9;for(const p of YAI.PROPS){if(p.in!==(S.inside|0))continue;const dd=Math.hypot(P.x-p.x,P.z-p.z);if(dd<p.r&&dd<pd){pd=dd;pb=p}}if(pb&&(b===null||!b.n||pd<bd+.4))b={d:pb}}return b}
 function use(){if(!playing||paused||chatN)return;const t=nearest();if(!t)return;if(t.n)openChat(t.n);else{if(!t.d.label)sfx('door');t.d.go()}}
 function chatBtn(){if(!playing||paused)return;if(chatN)return;const t=YAI.nearNPC();if(t)return openChat(t);if(S.follow||!S.inside&&Math.hypot(P.x-Q.g.position.x,P.z-Q.g.position.z)<12)openChat(Q);else toast('ما كاين حتى واحد قريب باش تهضر معاه')}
-function closeChat(){if(window.speechSynthesis)speechSynthesis.cancel();chatN=null;const panel=$('chat');if(panel){panel.classList.add('hide');panel.style.display='none'}const input=$('ci');if(input)input.blur();busy=0}
+function closeChat(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}chatN=null;const panel=$('chat');if(panel){panel.classList.add('hide');panel.style.removeProperty('display');panel.setAttribute('aria-hidden','true')}const input=$('ci');if(input)input.blur();busy=0}
 function bag(){const v=$('inv').classList.contains('hide');if(v){$('inv').innerHTML=`<button class="btn" id="invx" style="float:right">X</button><b>الشنطة</b><div>الفلوس: ${S.money} درهم</div><div>الخبز: ${S.inv.bread}</div><div>الأهداف: ${S.goals}</div><h4>اللبسات</h4><div id="outs"></div><h4>الصداقات</h4>`+NP.map(n=>`<div>${n.name}: ${'♥'.repeat(n.rel)||'—'}</div>`).join('')+'<h4>المهمات</h4>'+TT.map((t,i)=>`<div>${S.done[i]?'✔':'○'} ${t}</div>`).join('')+xmBag();
  for(const id of S.own){const b=document.createElement('button');b.className='btn'+(S.outfit===id?' on':'');b.style.margin='2px';b.textContent=OUT[id];b.onclick=()=>{S.outfit=id;applyOutfit();save();bag();bag()};$('outs').append(b)}accBtns();$('invx').onclick=bag}show('inv',v)}
 function pauseT(){if(!playing)return;paused=!paused;show('pause',paused);if(paused)save()}
-$('bUse').onclick=use;$('bChat').onclick=chatBtn;$('bBag').onclick=bag;$('bPause').onclick=pauseT;const chatCloseBtn=$('cx');chatCloseBtn.textContent='✕';chatCloseBtn.setAttribute('aria-label','إغلاق الشات');chatCloseBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();closeChat()},{capture:true});chatCloseBtn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeChat()},{capture:true});$('cs').onclick=send;
+$('bUse').onclick=use;$('bChat').onclick=chatBtn;$('bBag').onclick=bag;$('bPause').onclick=pauseT;const chatCloseBtn=$('cx');if(chatCloseBtn){chatCloseBtn.textContent='✕';chatCloseBtn.setAttribute('aria-label','إغلاق الشات');chatCloseBtn.type='button';chatCloseBtn.style.cssText+=';position:relative;z-index:9999;pointer-events:auto;touch-action:manipulation';chatCloseBtn.onclick=e=>{e.preventDefault();e.stopPropagation();closeChat()};chatCloseBtn.addEventListener('pointerup',e=>{e.preventDefault();e.stopPropagation();closeChat()},{capture:true});} $('cs').onclick=send;
 $('bRes').onclick=pauseT;$('bSave').onclick=()=>{save();toast('تسجلات اللعبة')};
 $('bMenu').onclick=()=>{save();paused=false;playing=false;['pause','stat','mis','side','joy','acts','hint','inv','sb','fmap','misb','oc'].forEach(i=>show(i,false));closeChat();netStop();show('title');$('bCont').style.display=load()?'':'none'};
 for(const b of document.querySelectorAll('[data-back]'))b.onclick=()=>{show('gal',false);show('about',false);show('set',false);show(playing?'pause':'title')};
@@ -3021,6 +3032,31 @@ const got=()=>Array.isArray(S.own)&&S.own.includes('xm')&&S.own.includes('sn');
 setInterval(()=>{let v=false;try{v=on()&&playing&&!got()}catch(e){}g.style.display=v?'':'none'},600);
 const gate=()=>{const v=on();D.visible=v;y.style.display=v?'':'none'};gate();setInterval(gate,1000);
 g.onclick=()=>{if(!on())return;try{S.own=Array.isArray(S.own)?S.own:[];for(const k of['xm','sn'])if(!S.own.includes(k))S.own.push(k);if(typeof save==='function')save();toast('🎁 ربحتي كسوة Christmas Assoul وكسوة الثلج! لبسهم من الكسوات')}catch(e){}};
+})();
+</script>
+<script id="ya-fullscreen-support">
+(()=>{
+ const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+ const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.matchMedia('(display-mode: fullscreen)').matches||navigator.standalone===true;
+ const b=document.createElement('button');b.id='yaFullscreenBtn';b.type='button';
+ const sync=()=>{b.textContent=standalone()?'✓ وضع التطبيق':'⛶ ملء الشاشة';b.style.display=standalone()||document.fullscreenElement?'none':'';};
+ b.addEventListener('click',async()=>{
+   if(standalone())return;
+   if(isIOS()){
+     alert('باش تلعب بملء الشاشة في iPhone: افتح رابط اللعبة في Safari، اضغط على زر المشاركة، ثم «إضافة إلى الشاشة الرئيسية»، ومن بعد افتح اللعبة من الأيقونة.');
+     return;
+   }
+   try{
+     const el=document.documentElement;
+     if(document.fullscreenElement){await document.exitFullscreen();}
+     else if(el.requestFullscreen){await el.requestFullscreen({navigationUI:'hide'});}
+     else {alert('المتصفح ما كيدعمش ملء الشاشة. جرّب إضافة اللعبة للشاشة الرئيسية.');}
+   }catch(e){alert('المتصفح منع ملء الشاشة. جرّب إضافة اللعبة للشاشة الرئيسية.');}
+   sync();
+ });
+ document.addEventListener('fullscreenchange',sync);
+ document.addEventListener('webkitfullscreenchange',sync);
+ document.body.appendChild(b);sync();
 })();
 </script>
 </body></html>
