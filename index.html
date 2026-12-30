@@ -3342,4 +3342,31 @@ requestAnimationFrame(tick);
 const oldNear=nearest;nearest=function(){const t=oldNear();if(t||S.inside)return t;const p=PEDS.find(p=>Math.hypot(P.x-p.g.position.x,P.z-p.g.position.z)<1.9);return p?{d:{label:p.n?'هضر مع '+p.n.name:'هضر مع هاد السيد',go:()=>{p.wait=4;p.n?openChat(p.n):toast(rnd(LINES))}}}:null};
 })();
 </script>
+
+<script id="ya-owner-transfer-system">
+(()=>{'use strict';
+const wait=()=>new Promise(r=>setTimeout(r,800));
+function validName(n){return /^[a-z0-9_]{3,16}$/.test(n)}
+function owner(){try{return !!UK&&isOwner(UK)}catch(e){return false}}
+function addStyle(){if(document.getElementById('yaOwnerStyle'))return;const st=document.createElement('style');st.id='yaOwnerStyle';st.textContent=`.ya-owner{margin-top:12px;padding:12px;border:2px solid #e0b04f;border-radius:14px;background:linear-gradient(145deg,#302116,#49301c);color:#fff4dc}.ya-owner h3{color:#ffd66e;margin:0 0 8px}.ya-owner input,.ya-owner select{display:block;width:100%;box-sizing:border-box;margin:7px 0;padding:11px;border:1px solid #e0b04f;border-radius:9px;background:#fff8e8;color:#33251b;font:15px Cairo}.ya-owner button{width:100%;margin:5px 0;padding:10px;border:0;border-radius:9px;background:#e0b04f;color:#33251b;font:900 14px Cairo}.ya-owner small{display:block;color:#d8c5a6;line-height:1.5}`;document.head.append(st)}
+function getProcessed(){try{return JSON.parse(localStorage.getItem('ya_owner_received_'+UK)||'[]')}catch(e){return[]}}
+function setProcessed(a){try{localStorage.setItem('ya_owner_received_'+UK,JSON.stringify(a.slice(-300)))}catch(e){}}
+async function receive(){if(!NETU||!UK||!playing)return;const me=UK.slice(1);try{const data=await fb('GET','/owner_transfers/'+me);if(!data||typeof data!=='object')return;const done=getProcessed();let changed=false;for(const [id,t] of Object.entries(data)){if(!t||done.includes(id)||t.to!==me||t.from!=='younes2013')continue;
+ if(t.type==='money'){const amount=Number(t.amount);if(Number.isFinite(amount)&&amount>0&&amount<=100000000){S.money=(Number(S.money)||0)+Math.floor(amount);toast('💰 توصّلتي بـ '+Math.floor(amount)+' درهم من الأونر');changed=true}}
+ else if(t.type==='gift'&&typeof t.gift==='string'&&OUT[t.gift]){S.own=Array.isArray(S.own)?S.own:[];if(!S.own.includes(t.gift))S.own.push(t.gift);toast('🎁 توصّلتي بهدية من الأونر: '+OUT[t.gift]);changed=true}
+ done.push(id);changed=true;
+ }if(changed){setProcessed(done);save();hud()}}catch(e){}}
+let receiveTimer=null;function startReceiver(){if(receiveTimer)clearInterval(receiveTimer);receiveTimer=setInterval(receive,7000);receive()}
+function panel(){addStyle();if(!owner())return;const root=document.createElement('section');root.className='ya-owner';root.innerHTML='<h3>👑 لوحة الأونر · تحويلات اللاعبين</h3><small>كتب اسم الحساب بالضبط، ومن بعد اختار إرسال الفلوس أو هدية.</small><input id="yaOwnerTarget" maxlength="16" placeholder="Username ديال اللاعب" autocomplete="off"><input id="yaOwnerAmount" type="number" min="1" max="100000000" step="1" placeholder="المبلغ بالدرهم DH"><button id="yaOwnerMoney">💰 إرسال الفلوس</button><select id="yaOwnerGift"><option value="">اختار الهدية</option></select><button id="yaOwnerSendGift">🎁 إرسال الهدية</button><small id="yaOwnerMsg">التحويل كيوصل ملي اللاعب يدخل للعبة أونلاين.</small>';
+ const sel=root.querySelector('#yaOwnerGift');Object.keys(OUT).filter(k=>!['owner','admin','santa'].includes(k)).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=OUT[k];sel.append(o)});
+ const say=t=>root.querySelector('#yaOwnerMsg').textContent=t;
+ async function send(type){if(!owner())return say('❌ ما عندكش صلاحية الأونر.');if(!NETU)return say('❌ السيرفر ما مفعلش: خاص firebaseUrl فـ config.js.');const to=root.querySelector('#yaOwnerTarget').value.trim().toLowerCase();if(!validName(to))return say('❌ Username خاصو يكون من 3 حتى 16 حرف/رقم أو _.');if(to==='younes2013')return say('❌ ما يمكنش ترسل لحساب الأونر.');let rec;try{rec=await fb('GET','/users/'+to)}catch(e){return say('❌ تعذر الاتصال بالسيرفر.')}if(!rec)return say('❌ هاد الحساب ما كاينش.');let t={from:'younes2013',to,type,createdAt:Date.now()};if(type==='money'){const amount=Number(root.querySelector('#yaOwnerAmount').value);if(!Number.isSafeInteger(amount)||amount<1||amount>100000000)return say('❌ دخل مبلغ صحيح من 1 حتى 100,000,000 DH.');t.amount=amount}else{const gift=sel.value;if(!gift||!OUT[gift])return say('❌ اختار هدية صالحة.');t.gift=gift}
+ const id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{await fb('PUT','/owner_transfers/'+to+'/'+id,t);say(type==='money'?'✅ تصيفط '+t.amount+' DH إلى '+to+'.':'✅ تصيفطات '+OUT[t.gift]+' إلى '+to+'.');root.querySelector('#yaOwnerAmount').value='';if(type==='gift')sel.value=''}catch(e){say('❌ فشل الإرسال. راجع صلاحيات Firebase Rules.')}}
+ root.querySelector('#yaOwnerMoney').onclick=()=>send('money');root.querySelector('#yaOwnerSendGift').onclick=()=>send('gift');return root}
+async function install(){for(let i=0;i<30&&!window.PH?.APPS?.profile;i++)await wait();if(!window.PH?.APPS?.profile)return;const original=PH.APPS.profile.render;PH.APPS.profile.render=async function(b,...args){await original.call(this,b,...args);if(owner()){const p=panel();if(p)b.append(p)}};}
+install();const oldStart=window.netStart; // poll independently once game is active
+setInterval(()=>{if(playing&&UK)startReceiver();else if(receiveTimer){clearInterval(receiveTimer);receiveTimer=null}},5000);
+})();
+</script>
+
 </body></html>
