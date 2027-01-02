@@ -836,7 +836,7 @@ YAI.A=A;YAI.closeP=closeP;
 })();
 
 // ---- outfits: The Phantom King (Halloween 2026, kept for the players who won it) + Admin Royalty (admin account only) ----
-const OUT={default:'الافتراضية',owner:'🎅 بابا نويل — حساب Owner',santa:'🎅 بابا نويل (Owner فقط)',sn:'كسوة الثلج ❄️ (هدية حدث كريسماس 2026)',xm:'Christmas Assoul 🎄 (Limited Edition - كريسماس 2026)',hw:'ملك الأشباح (أسطورية - هالوين 2026)',admin:'👑 الأدمن الملكي (خاصة بالأدمن)'};
+const OUT={ny:'👑 ملك 2027 (أسطورية - رأس السنة)',default:'الافتراضية',owner:'🎅 بابا نويل — حساب Owner',santa:'🎅 بابا نويل (Owner فقط)',sn:'كسوة الثلج ❄️ (هدية حدث كريسماس 2026)',xm:'Christmas Assoul 🎄 (Limited Edition - كريسماس 2026)',hw:'ملك الأشباح (أسطورية - هالوين 2026)',admin:'👑 الأدمن الملكي (خاصة بالأدمن)'};
 const hqMat={};
 function pkLeather(){return pkLeather.t||(pkLeather.t=(()=>{const[c,g]=hqCv(128,128);g.fillStyle='#dcdcdc';g.fillRect(0,0,128,128);for(let i=0;i<900;i++){const x=Math.random()*128,y=Math.random()*128,r=1.4+Math.random()*3;g.fillStyle=`rgba(0,0,0,${.05+Math.random()*.12})`;g.beginPath();g.arc(x,y,r,0,7);g.fill()}for(let i=0;i<26;i++){g.strokeStyle='rgba(0,0,0,.2)';g.lineWidth=.8;g.beginPath();let x=Math.random()*128,y=Math.random()*128;g.moveTo(x,y);for(let j=0;j<4;j++){x+=(Math.random()-.5)*24;y+=(Math.random()-.5)*24;g.lineTo(x,y)}g.stroke()}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(2,2);return t})())}
 function pkKnit(){return pkKnit.t||(pkKnit.t=(()=>{const[c,g]=hqCv(128,128);g.fillStyle='#e9e9e9';g.fillRect(0,0,128,128);for(let x=0;x<128;x+=8)for(let y=0;y<128;y+=8){g.strokeStyle='rgba(0,0,0,.34)';g.lineWidth=2.2;g.beginPath();g.moveTo(x,y);g.lineTo(x+4,y+6);g.lineTo(x+8,y);g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1;g.beginPath();g.moveTo(x,y+1);g.lineTo(x+4,y+7);g.lineTo(x+8,y+1);g.stroke()}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,3);return t})())}
@@ -867,13 +867,25 @@ function pkJacketTex(){const[c,g]=hqCv(512,256);g.fillStyle='#3b1468';g.fillRect
 function adWing(len,n,a0,a1,mat){const w=new T.Group();for(let i=0;i<n;i++){const k=i/(n-1),L=len*(1-k*.38),f=new T.Group();f.rotation.z=-(a0+(a1-a0)*k);const m=new T.Mesh(new T.BoxGeometry(.075,L,.016),mat);m.position.y=L/2;m.castShadow=true;f.add(m);const tip=new T.Mesh(new T.ConeGeometry(.0375,.1,4),mat);tip.position.y=L+.04;tip.rotation.y=Math.PI/4;f.add(tip);w.add(f)}return w}
 function dressChar(ch,id){const u=ch.g.userData;
  if(u.cos){ch.g.remove(u.cos);u.cos=null}(u.cosX||[]).forEach(([p,m])=>p.remove(m));u.cosX=[];u.cape=null;u.fx=null;u.outId=id;if(u.tailH){u.tailH.visible=true;u.tailH=null}
- if(!['hw','admin','sn','xm','owner'].includes(id))return;
+ if(!['ny','hw','admin','sn','xm','owner'].includes(id))return;
  const g=new T.Group(),x=u.cosX,local=ch===P;
  const add=(geo,mat,px,py,pz,par=g)=>{const m=new T.Mesh(geo,mat);m.position.set(px,py,pz);m.castShadow=true;par.add(m);if(par!==g)x.push([par,m]);return m};
  const sp=r=>new T.SphereGeometry(r,14,10),fx=[],mkS=(col,op)=>new T.SpriteMaterial({map:pkGlow,color:col,transparent:true,opacity:op,depthWrite:false,blending:T.AdditiveBlending});
  const aura=(c1,c2,n1,n2)=>{for(let i=0;i<n1;i++){const s=new T.Sprite(mkS(c1,.35));g.add(s);fx.push({s,k:0,t:Math.random(),a:Math.random()*6.28,r:.35+Math.random()*.45,h:Math.random()*.4})}
   for(let i=0;i<n2;i++){const s=new T.Sprite(mkS(c2,.9));g.add(s);fx.push({s,k:1,t:Math.random(),a:Math.random()*6.28,r:.35+Math.random()*.45,h:0})}};
  const shp=(par,pts,mat,zo)=>{const s=new T.Shape();s.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>s.lineTo(p[0],p[1]));const m=new T.Mesh(new T.ShapeGeometry(s),mat);m.position.z=zo;par.add(m)};
+ if(id==='ny'){const D=T.DoubleSide,navy=pkM(0x14235e,{metalness:.45,roughness:.35}),gold=pkM(0xffc233,{metalness:.55,roughness:.25,emissive:0x5a3a00}),red=pkM(0xa10f24,{roughness:.7,side:D}),gem=pkM(0x19c37d,{emissive:0x0b6b40});
+  add(new T.LatheGeometry([[.64,.44],[.61,.6],[.53,.85],[.48,1.05],[.46,1.25],[.42,1.4],[.34,1.48]].map(a=>new T.Vector2(a[0],a[1])),28),navy,0,0,0);
+  for(const[r,y]of[[.645,.46],[.5,.98],[.36,1.48]])add(new T.TorusGeometry(r,.035,8,32),gold,0,y,0).rotation.x=Math.PI/2;
+  add(new T.CylinderGeometry(.48,.86,1.2,24,1,true,Math.PI*.58,Math.PI*.84),red,0,.93,-.05);add(new T.TorusGeometry(.86,.035,8,30,Math.PI*.84),gold,0,.34,-.05).rotation.set(Math.PI/2,0,Math.PI*1.08);
+  for(const k of[-1,1]){add(new T.SphereGeometry(.17,14,8,0,Math.PI*2,0,Math.PI/2),gold,k*.45,1.38,0).rotation.z=-k*.35;add(sp(.045),gem,k*.5,1.52,0)}
+  const star=r=>{const a=[];for(let i=0;i<10;i++){const q=i*Math.PI/5,l=i%2?r*.42:r;a.push([Math.sin(q)*l,Math.cos(q)*l])}return a};
+  const s1=new T.Group();s1.position.set(0,1.18,.49);g.add(s1);shp(s1,star(.16),gold,0);shp(s1,star(.08),gem,.01);
+  const s2=new T.Group();s2.position.set(0,.98,-.82);s2.rotation.y=Math.PI;g.add(s2);shp(s2,star(.28),gold,0);
+  add(new T.CylinderGeometry(.3,.27,.14,24,1,true),pkM(0xffc233,{metalness:.55,roughness:.25,emissive:0x5a3a00,side:D}),0,2.36,0);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;add(new T.ConeGeometry(.06,i%2?.16:.27,6),gold,Math.sin(a)*.29,i%2?2.5:2.56,Math.cos(a)*.29);add(sp(.035),i%2?gem:red,Math.sin(a)*.3,2.37,Math.cos(a)*.3)}
+  add(new T.TorusGeometry(.62,.025,8,48),gold,0,2.05,-.42);for(let i=0;i<12;i++){const a=i*Math.PI/6;add(sp(.04),gold,Math.sin(a)*.74,2.05+Math.cos(a)*.74,-.42)}
+  aura(0xffc233,0xffffff,10,22);u.fx=fx;ch.g.add(g);u.cos=g;return}
  if(id==='hw'){
   const blk=pkM(0x0d0a12,{roughness:1,side:T.DoubleSide}),pur=pkM(0x4b1d7a,{roughness:.6}),glow=pkM(0x9b30ff,{emissive:0x8a2be2,emissiveIntensity:1.4}),gold=pkM(0xe0b04f,{roughness:.35,metalness:.6}),org=pkM(0xff8a1a,{emissive:0xff6a00,emissiveIntensity:.9}),dk=pkM(0x0d0a12,{roughness:.85});
   add(new T.SphereGeometry(.53,26,18,Math.PI/2+.95,Math.PI*2-1.9,0,2.45),blk,0,1.84,-.03);
@@ -1122,7 +1134,7 @@ const P={g:mk({eye:0x2a1a12,sclera:0x120e0c,fur:0x1b1816,cap:0xf1ece0,cloth:0xb5
 const TT=['هضر مع أعسولة فالدار','شري الخبز من عند عمي مبارك','جيب الخبز لأعسولة','عرض على قريدين يتبعك','سجل 3 أهداف فالملعب','شرب أتاي بالنعناع عند نوال','ربح ماتش فالبطولة فالملعب'];
 const HT=['دخل عند ماما فالدار وهضر معاها.','مشي عند عمي مبارك وشري الخبز.','جيب الخبز لماما.','قول لقريدين «يلا» باش يتبعك.','سجل 3 أهداف فملعب الحي.','شرب أتاي عند نوال.','انضم للبطولة وربح ماتش فملعب الحي.'],RW=[10,5,25,10,30,15,40];
 const CND=[s=>s.f.talkedA,s=>s.f.bread,s=>s.f.delivered,s=>s.f.invited,s=>s.goals>=3,s=>s.f.tea,s=>(s.wins||0)>=1];
-const ADMINS=['younes2013','mhmdaitkhot','achrefrgu','ridakh29'],isOwner=u=>isAdm(u)&&String(u||'').replace(/^:/,'')==='younes2013',outSafe=o=>['hw','admin','sn','xm','owner','santa'].includes(o)&&(!['owner','santa'].includes(o)||isOwner(UK))?o:'default',isAdm=u=>{const n=String(u||'').replace(/^:/,'');return SRV()?!!(SRVST.admin&&SRVST.user===n):ADMINS.includes(n)};
+const ADMINS=['younes2013','mhmdaitkhot','achrefrgu','ridakh29'],isOwner=u=>isAdm(u)&&String(u||'').replace(/^:/,'')==='younes2013',outSafe=o=>['ny','hw','admin','sn','xm','owner','santa'].includes(o)&&(!['owner','santa'].includes(o)||isOwner(UK))?o:'default',isAdm=u=>{const n=String(u||'').replace(/^:/,'');return SRV()?!!(SRVST.admin&&SRVST.user===n):ADMINS.includes(n)};
 const fresh=()=>({x:0,z:2,inside:0,money:20,inv:{bread:0},f:{},goals:0,done:[],rel:{},t:480,follow:0,...(()=>{let o={};try{o=JSON.parse(localStorage.getItem(('ya_own'+UK))||'{}')}catch(e){}const own=[...new Set(['default',...(o.own||[])])].filter(x=>x!=='admin'||isAdm(UK));return{own,outfit:own.includes(o.outfit)?o.outfit:'default'}})(),...(()=>{let o={};try{o=JSON.parse(localStorage.getItem('ya_acc2'+UK)||'{}')}catch(e){}return{hats:o.hats||[],shirts:o.shirts||[],hv:o.hv==null?-1:o.hv,sv:o.sv==null?-1:o.sv}})()});
 let S=fresh(),playing=false,paused=false,chatN=null,yaw=0,pitch=.45,tt=0;
 function save(){try{localStorage.setItem(('ya_save'+UK),JSON.stringify({...S,x:P.x,z:P.z,...(S.inside>100&&{inside:0,x:YAX.out[0],z:YAX.out[1]})}))}catch(e){}try{let o={};try{o=JSON.parse(localStorage.getItem(('ya_own'+UK))||'{}')}catch(e){}localStorage.setItem(('ya_own'+UK),JSON.stringify({own:[...new Set([...(o.own||[]),...S.own])],outfit:S.outfit}))}catch(e){}try{localStorage.setItem('ya_acc2'+UK,JSON.stringify({hats:S.hats,shirts:S.shirts,hv:S.hv,sv:S.sv}))}catch(e){}cloudPush()}
@@ -1750,7 +1762,7 @@ function ocRender(){const b=$('ocb');if(!b)return;b.textContent='';document.quer
 function ocOpen(v){if(v===undefined)v=$('oc').classList.contains('hide');show('oc',v);if(v){if(NET.tab==='pub')NET.unread=0;badge();ocRender();if(!matchMedia('(pointer:coarse)').matches)$('oci').focus()}else $('oci').blur()}
 $('bNet').onclick=()=>ocOpen();$('ocx').onclick=()=>ocOpen(false);$('ocs').onclick=ocSend;
 $('oci').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')ocSend();if(e.key==='Escape')ocOpen(false)});$('oci').addEventListener('keyup',e=>e.stopPropagation());
-document.querySelectorAll('#oct button').forEach(b=>b.onclick=()=>{NET.tab=b.dataset.t;if(NET.tab==='pub')NET.unread=0;badge();ocRender()});
+document.querySelectorAll('#oct button[data-t]').forEach(b=>b.onclick=()=>{NET.tab=b.dataset.t;if(NET.tab==='pub')NET.unread=0;badge();ocRender()});
 // ---------- mission panel: X to hide / reopen ----------
 let MISHID=false;
 function misHide(v){MISHID=v;show('mis',!v&&playing);show('misb',v&&playing)}
@@ -2903,7 +2915,7 @@ else if(now<=END)t='🎉 الحدث شغال دابا! دخل والعب 30 دق
 $('yaNYTimer').textContent=t;for(let i=0;i<3;i++){const v=data.days[i]||0;$(`yaNYBar${i}`).style.width=(v/GOAL*100)+'%';$(`yaNYTxt${i}`).textContent=`${fmt(v)} / 30:00${data.claimed[i]?' — تم الحصول على الهدية 🎁':''}`}
 const d=dayIndex();$('yaNYState').textContent=d>=0?(data.claimed[d]?'✅ خديتي هدية اليوم!':`⏱️ تقدم اليوم: ${fmt(data.days[d])} من 30 دقيقة`):now<START?'الهدايا كتتحل ابتداءً من 31 دجنبر.':'الحدث منتهي.';
 }
-function award(i){if(data.claimed[i]||typeof S==='undefined')return;try{
+function award(i){if(data.claimed[i]||typeof S==='undefined'||S.ny27staff||S.ny27gift)return;try{
  if(i===0){S.money=(Number(S.money)||0)+500}
  if(i===1){S.own=Array.isArray(S.own)?S.own:[];if(!S.own.includes('xm'))S.own.push('xm')}
  if(i===2){S.money=(Number(S.money)||0)+1000;S.own=Array.isArray(S.own)?S.own:[];if(!S.own.includes('sn'))S.own.push('sn')}
@@ -3414,7 +3426,11 @@ function panel(){addStyle();if(!owner())return;const root=document.createElement
  const say=t=>root.querySelector('#yaOwnerMsg').textContent=t;
  async function send(type){if(!owner())return say('❌ ما عندكش صلاحية الأونر.');if(!NETU)return say('❌ السيرفر ما مفعلش: خاص firebaseUrl فـ config.js.');const to=root.querySelector('#yaOwnerTarget').value.trim().toLowerCase();if(!validName(to))return say('❌ Username خاصو يكون من 3 حتى 16 حرف/رقم أو _.');if(to==='younes2013')return say('❌ ما يمكنش ترسل لحساب الأونر.');let rec;try{rec=await fb('GET','/users/'+to)}catch(e){return say('❌ تعذر الاتصال بالسيرفر.')}if(!rec)return say('❌ هاد الحساب ما كاينش.');let t={from:'younes2013',to,type,createdAt:Date.now()};if(type==='money'){const amount=Number(root.querySelector('#yaOwnerAmount').value);if(!Number.isSafeInteger(amount)||amount<1||amount>100000000)return say('❌ دخل مبلغ صحيح من 1 حتى 100,000,000 DH.');t.amount=amount}else{const gift=sel.value;if(!gift||!OUT[gift])return say('❌ اختار هدية صالحة.');t.gift=gift}
  const id='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{await fb('PUT','/owner_transfers/'+to+'/'+id,t);say(type==='money'?'✅ تصيفط '+t.amount+' DH إلى '+to+'.':'✅ تصيفطات '+OUT[t.gift]+' إلى '+to+'.');root.querySelector('#yaOwnerAmount').value='';if(type==='gift')sel.value=''}catch(e){say('❌ فشل الإرسال. راجع صلاحيات Firebase Rules.')}}
- root.querySelector('#yaOwnerMoney').onclick=()=>send('money');root.querySelector('#yaOwnerSendGift').onclick=()=>send('gift');return root}
+ root.querySelector('#yaOwnerMoney').onclick=()=>send('money');root.querySelector('#yaOwnerSendGift').onclick=()=>send('gift');
+ root.insertAdjacentHTML('beforeend','<h3 style="margin-top:12px">🤖 اللعب التلقائي</h3><input id="yaAutoMin" type="number" min="1" max="1440" value="30" placeholder="شحال من دقيقة"><button id="yaAutoGo">▶ خدم (بالدقايق لي فوق)</button><button id="yaAutoEnd">⏹ وقف</button><small id="yaAutoMsg">كيتجول ويجاوب فالشات العام والخاص.</small>');
+ const msg=t=>root.querySelector('#yaAutoMsg').textContent=t;
+ root.querySelector('#yaAutoGo').onclick=()=>{const n=+root.querySelector('#yaAutoMin').value||30;msg(window.yaAutoStart&&yaAutoStart(n)?'✅ خدام لمدة '+n+' دقيقة. سد التيليفون ديال اللعبة باش يتمشى.':'❌ ما قدرش يبدا.')};
+ root.querySelector('#yaAutoEnd').onclick=()=>{window.yaAutoStop&&yaAutoStop();msg('⏹ وقف.')};return root}
 async function install(){for(let i=0;i<30&&!window.PH?.APPS?.profile;i++)await wait();if(!window.PH?.APPS?.profile)return;const original=PH.APPS.profile.render;PH.APPS.profile.render=async function(b,...args){await original.call(this,b,...args);if(owner()){const p=panel();if(p)b.append(p)}};}
 install();const oldStart=window.netStart; // poll independently once game is active
 setInterval(()=>{if(playing&&UK)startReceiver();else if(receiveTimer){clearInterval(receiveTimer);receiveTimer=null}},5000);
@@ -3447,8 +3463,8 @@ car=mine;window.CARON=true;x=P.x;z=P.z;h=yaw;v=0;sc=P.g.scale.x>.01?P.g.scale.x:
 </script>
 <script id="ya-story">
 (()=>{const el=(css,t)=>{const d=document.createElement(t||'div');d.style.cssText='position:fixed;z-index:19;font:bold 15px Cairo,sans-serif;color:#fff;border:0;border-radius:14px;padding:9px 14px;direction:rtl;display:none;'+css;document.body.appendChild(d);return d};
-const bs=el('right:10px;top:40%;background:#7a1f1f','button'),bc=el('right:10px;top:48%;background:#155e52','button'),hud=el('left:50%;transform:translateX(-50%);top:min(232px,40%);background:#000b;white-space:nowrap'),dlg=el('left:5%;right:5%;bottom:20px;background:#111e;line-height:1.8;z-index:90');
-bs.textContent='📖 القصة';bc.textContent='🚕 طوموبيلتي';bc.onclick=()=>summon();
+const bs=el('right:10px;top:40%;background:#7a1f1f','button'),bc=el('right:10px;top:calc(40% + 46px);background:#155e52','button'),hud=el('left:50%;transform:translateX(-50%);top:min(232px,40%);background:#000b;white-space:nowrap'),dlg=el('left:5%;right:5%;bottom:20px;background:#111e;line-height:1.8;z-index:90');
+bs.id='yaStoryB';bc.id='yaCarB';bs.textContent='📖 القصة';bc.textContent='🚕 طوموبيلتي';bc.onclick=()=>summon();
 const say=(t,f)=>{dlg.innerHTML=t+'<br><b style="color:#fbbf24">اضغط باش تكمل ◀</b>';dlg.style.display='block';dlg.onclick=()=>{dlg.style.display='none';f&&f()}};
 const CH=[['سول مول الحانوت فالمارشي',1840,-508,'الحوات: «شفت راجل ببرنوس كحل هاز صندوق، مشى للمارسى. البابور غادي يقلع!»'],
 ['لحق البابور فالمارسى',1840,-668,'الصندوق خاوي! فيه غير ورقة: «الذيب كيتسناك حدا التوين سنتر».',45],
@@ -3490,8 +3506,10 @@ if(d<9){n++;try{localStorage.ya_story=n}catch(e){}say(text,()=>t0=performance.no
 </script>
 <script id="ya-autoplay">
 (()=>{let on=false,dir=0,turn=0,px=0,pz=0,greet=0,lock=null;const seen=new WeakSet(),cd={},q=[];
-const b=document.createElement('button');b.style.cssText='position:fixed;right:10px;top:56%;z-index:19;padding:9px 14px;border:0;border-radius:14px;background:#4c1d95;color:#fff;font:bold 15px Cairo,sans-serif;display:none';document.body.appendChild(b);
-const pick=a=>a[Math.random()*a.length|0],label=()=>b.textContent=on?'⏹ وقف التلقائي':'🤖 لعب تلقائي';label();
+const b=document.createElement('button');b.style.cssText='position:fixed;right:10px;top:calc(40% + 92px);z-index:19;padding:9px 14px;border:0;border-radius:14px;background:#4c1d95;color:#fff;font:bold 15px Cairo,sans-serif;display:none';document.body.appendChild(b);
+b.id='yaBotB';const pick=a=>a[Math.random()*a.length|0],label=()=>b.textContent=on?'⏹ وقف ('+Math.ceil((end-Date.now())/60000)+' د)':'🤖 لعب تلقائي (دقايق 👇)';
+let end=0;const save=v=>{try{localStorage.ya_auto_end=v}catch(e){}},saved=()=>{try{return+localStorage.ya_auto_end||0}catch(e){return 0}};
+const mi=document.createElement('input');mi.id='yaMin';mi.type='number';mi.min=1;mi.max=1440;mi.value=30;mi.style.cssText='position:fixed;right:10px;top:calc(56% + 46px);z-index:19;width:90px;padding:6px;border-radius:10px;border:2px solid #4c1d95;text-align:center;font:bold 15px Cairo,sans-serif;display:none';document.body.appendChild(mi);label();
 const reply=t=>{t=String(t).toLowerCase();
  if(/سنة|عام|bonne ann|happy|new year|2027/.test(t))return pick(['سنة سعيدة 2027 🎉','عام مبروك عليك وعلى العائلة 🎆','وانت بألف خير 🥳']);
  if(/سلام|salam|slm|salut|hello|اهلا|أهلا/.test(t))return pick(['وعليكم السلام، سنة سعيدة 🎉','أهلا بيك 👋']);
@@ -3502,13 +3520,45 @@ const scan=act=>{for(const m of NET.pub){if(seen.has(m))continue;seen.add(m);if(
   if(r&&Date.now()-(cd.pub||0)>20000&&Date.now()-(cd['p'+m.u]||0)>120000){cd.pub=cd['p'+m.u]=Date.now();q.push([null,r])}}
  for(const f in NET.dm)for(const m of NET.dm[f]){if(seen.has(m))continue;seen.add(m);if(!act||m.me||m.m.startsWith('🤖')||Date.now()-(cd[f]||0)<30000)continue;cd[f]=Date.now();q.push([f,reply(m.m)||'أنا دابا فاللعب التلقائي، غادي نشوف رسالتك من بعد 🙏'])}};
 const stop=()=>{on=false;keys.w=0;q.length=0;lock&&lock.release().catch(()=>{});lock=null;label()};
-b.onclick=()=>{if(on)return stop();on=true;label();scan(false);dir=yaw;
+const start=()=>{on=true;label();scan(false);dir=yaw;
  navigator.wakeLock&&navigator.wakeLock.request('screen').then(l=>lock=l).catch(()=>{});
  if(Date.now()-greet>600000){greet=Date.now();q.push([null,'سنة سعيدة 2027 للجميع 🎆'])}toast('اللعب التلقائي خدام 🤖')};
-setInterval(()=>{const own=!!(playing&&typeof isOwner==='function'&&isOwner(UK));b.style.display=own&&!paused?'block':'none';if(!on)return;if(!own)return stop();
+window.yaAutoStop=()=>{save(0);stop()};window.yaAutoStart=n=>{if(!(playing&&typeof isOwner==='function'&&isOwner(UK)))return false;end=Date.now()+Math.max(1,Math.min(1440,+n||30))*60000;save(end);start();return true};
+b.onclick=()=>{if(on){save(0);return stop()}end=Date.now()+Math.max(1,Math.min(1440,+mi.value||30))*60000;save(end);start()};
+setInterval(()=>{const own=!!(playing&&typeof isOwner==='function'&&isOwner(UK));b.style.display=own&&!paused&&on?'block':'none';mi.style.display='none';
+ if(!on){if(own&&!paused&&saved()>Date.now()){end=saved();start()}return}if(!own)return stop();
+ if(Date.now()>=end){save(0);stop();toast('سالا الوقت ديال اللعب التلقائي');return}label();
  scan(true);const walk=!paused&&S&&!S.inside&&!window.CARON;keys.w=walk?1:0;if(!walk)return;
  turn-=.2;if(Math.hypot(P.x-px,P.z-pz)<.15){dir+=1.5+Math.random()*2;turn=3}else if(turn<0){dir+=(Math.random()-.5)*1.6;turn=3+Math.random()*4}px=P.x;pz=P.z;yaw=dir},200);
 setInterval(async()=>{if(!on||!NET.run||!q.length||Date.now()-NET.sentAt<4000)return;const[to,text]=q.shift(),m='🤖 '+text,t={'.sv':'timestamp'};NET.sentAt=Date.now();
  try{if(to){await fb('POST','/inbox/'+to,{f:NET.me,fn:NET.name,m,t});(NET.dm[to]=NET.dm[to]||[]).push({me:1,m});window.PH&&PH.onSent(to,m)}else await fb('POST','/chat/public',{u:NET.me,n:NET.name,m,a:NET.admin?1:0,t})}catch(e){console.warn('autoplay',e)}},1000)})();
 </script>
+<script id="ya-casa-ad">
+(()=>{let done=false;try{done=!!localStorage.ya_casa_ad}catch(e){}if(done)return;
+const iv=setInterval(()=>{if(!playing||paused||!S||S.inside||document.getElementById('cineFade'))return;clearInterval(iv);try{localStorage.ya_casa_ad=1}catch(e){}
+const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;background:#000a;direction:rtl;font-family:Cairo,sans-serif';
+d.innerHTML=`<div style="width:min(340px,90%);max-height:92%;overflow:auto;border-radius:22px;border:3px solid #fbbf24;background:linear-gradient(#0b1e4a,#b4532f);color:#fff;text-align:center;padding:16px">
+<div style="font-size:14px;color:#fde68a">🎆 جديد فـ 2027 🎆</div><div style="font:900 34px Cairo,sans-serif">الدار البيضا</div>
+<svg viewBox="0 0 300 110" style="width:100%"><path fill="#06122b" d="M0 110V92H30V70H55V92H70V80H110V20H116V8H120V20H126V80H150V92H165V35H185V92H195V35H215V92H235V65H265V85H300V110Z"/><rect x="110" y="26" width="16" height="6" fill="#1f9d68"/></svg>
+<div style="line-height:1.9">🕌 مسجد الحسن الثاني · 🏙️ التوين سنتر<br>🚗 سوق فالشوارع · 📖 قصة «مفتاح الدار البيضا»</div>
+<button style="width:100%;margin-top:10px;padding:12px;border:0;border-radius:14px;background:#fbbf24;color:#3b1d00;font:900 18px Cairo,sans-serif">يلا لكازا! 🚕</button>
+<button style="margin-top:8px;border:0;background:none;color:#fff;font:bold 14px Cairo,sans-serif">من بعد</button></div>`;
+document.body.appendChild(d);const[go,later]=d.querySelectorAll('button'),close=()=>d.remove();later.onclick=close;
+go.onclick=()=>{close();if(!S.inside){P.x=1840;P.z=-188;window.summon&&summon()}};setTimeout(close,20000)},1000)})();
+</script>
+<script id="ya-sorry-gift">
+(()=>{const iv=setInterval(()=>{try{if(!playing||paused||!S||document.getElementById('cineFade'))return;if(S.ny27gift)return;
+const k='ya_ny27gift_'+UK;let had=false;try{had=!!localStorage[k];localStorage[k]=1}catch(e){}
+const money=had||S.ny27staff?0:1500;S.ny27gift=1;S.money=(Number(S.money)||0)+money;S.own=Array.isArray(S.own)?S.own:['default'];for(const o of['ny','xm','sn'])if(!S.own.includes(o))S.own.push(o);save();if(had)return;
+const d=document.createElement('div');d.id='yaSorry';d.style.cssText='position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:#000b;direction:rtl;font-family:Cairo,sans-serif';
+d.innerHTML=`<div style="width:min(420px,92%);max-height:94%;overflow:auto;border:3px solid #fbbf24;border-radius:22px;background:linear-gradient(#14235e,#5b0f1e);color:#fff;text-align:center;padding:14px;line-height:1.7">
+<div style="font:900 24px Cairo,sans-serif">سمحو لينا 🙏</div><div>وقع مشكل وما وصلاتكمش هدايا رأس السنة.<br>كنعتاذرو ليكم، وهادي هدية للكل:</div>
+<div style="color:#fde68a;font-weight:700">👑 كسوة ملك 2027 الأسطورية<br>🎄 Christmas Assoul · ❄️ كسوة الثلج${money?'<br>💰 1500 درهم':''}</div>
+<button style="width:100%;margin-top:8px;padding:10px;border:0;border-radius:14px;background:#fbbf24;color:#3b1d00;font:900 17px Cairo,sans-serif">لبس الكسوة الأسطورية ✨</button>
+<button style="margin-top:6px;border:0;background:none;color:#fff;font:bold 14px Cairo,sans-serif">من بعد</button></div>`;
+document.body.appendChild(d);const[wear,later]=d.querySelectorAll('button');later.onclick=()=>d.remove();wear.onclick=()=>{d.remove();S.outfit='ny';applyOutfit();save()}}catch(e){console.error('sorry gift',e)}},1500)})();
+</script>
+<style>#yaRot{display:none;position:fixed;inset:0;z-index:2147483000;background:#0b1e4a;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;direction:rtl;font:bold 22px Cairo,sans-serif}@media (orientation:portrait) and (pointer:coarse){#yaRot{display:flex}}#yaRot i{font:64px sans-serif;animation:yaR 1.6s infinite alternate}@keyframes yaR{to{transform:rotate(-90deg)}}#yaRot button{padding:12px 22px;border:0;border-radius:14px;background:#fbbf24;color:#3b1d00;font:900 18px Cairo,sans-serif}</style>
+<style>@media (orientation:landscape) and (pointer:coarse){#yaStoryB,#yaCarB,#yaBotB{right:auto!important;top:56px!important;left:calc(50% - 165px)}#yaCarB{left:calc(50% - 45px)!important}#yaBotB{top:102px!important}#yaNYBtn,#yaGift{position:fixed!important;right:auto!important;bottom:auto!important;transform:none!important;left:calc(50% + 85px)!important;top:56px!important}#yaGift{top:102px!important}}</style>
+<div id="yaRot"><i>📱</i><div>قلب التيليفون باش تلعب</div><button type="button" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().then(()=>screen.orientation.lock('landscape')).catch(()=>{})">ملي الشاشة بالعرض 🔄</button></div>
 </body></html>
